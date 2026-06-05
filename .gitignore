@@ -1,0 +1,21 @@
+# --- Python (backend) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+.pytest_cache/
+.mypy_cache/
+
+# --- Node (frontend) ---
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# --- ОС / редакторы ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

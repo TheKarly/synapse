@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-ink text-slate-200 font-sans antialiased;
+  }
+}
+
+/* Кастомный скроллбар */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a855f7, #4f8cff);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #4f8cff, #00ff88); }
+* { scrollbar-width: thin; scrollbar-color: #4f8cff transparent; }
+
+::selection { background: rgba(0, 255, 136, 0.25); }
+
+/* ---------- Markdown-предпросмотр ---------- */
+.prose-note {
+  @apply text-slate-300 leading-relaxed;
+}
+.prose-note h1 { @apply text-2xl font-bold text-white mt-5 mb-2; }
+.prose-note h2 { @apply text-xl font-bold text-white mt-5 mb-2; }
+.prose-note h3 { @apply text-lg font-semibold text-white mt-4 mb-2; }
+.prose-note p { @apply my-3; }
+.prose-note ul { @apply list-disc pl-6 my-3 space-y-1; }
+.prose-note ol { @apply list-decimal pl-6 my-3 space-y-1; }
+.prose-note a { @apply text-electric-blue underline-offset-2 hover:underline; }
+.prose-note code {
+  @apply rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-emerald-glow;
+}
+.prose-note pre {
+  @apply rounded-xl bg-black/40 p-4 overflow-x-auto my-3 border border-line;
+}
+.prose-note pre code { @apply bg-transparent p-0 text-slate-200; }
+.prose-note blockquote {
+  @apply border-l-2 border-grape-500 pl-4 italic text-slate-400 my-3;
+}
+.prose-note strong { @apply text-white font-semibold; }
+
+/* Вики-ссылки */
+.prose-note a.wikilink {
+  @apply text-emerald-glow no-underline rounded px-1 -mx-0.5;
+  background: rgba(0, 255, 136, 0.08);
+  border-bottom: 1px dashed rgba(0, 255, 136, 0.4);
+  transition: background 0.15s;
+}
+.prose-note a.wikilink::before { content: '🔗 '; font-size: 0.8em; opacity: 0.7; }
+.prose-note a.wikilink:hover { background: rgba(0, 255, 136, 0.18); }
+
+/* Плавное появление */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp 0.3s ease both; }
